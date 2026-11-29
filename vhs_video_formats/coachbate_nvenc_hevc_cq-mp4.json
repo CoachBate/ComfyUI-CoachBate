@@ -1,0 +1,57 @@
+{
+    "main_pass": [
+        "-n",
+        "-c:v",
+        "hevc_nvenc",
+        "-vtag",
+        "hvc1",
+        "-preset",
+        "p4",
+        "-tune",
+        "hq",
+        "-rc",
+        "vbr",
+        "-cq",
+        [
+            "cq",
+            "INT",
+            {
+                "default": 18,
+                "min": 0,
+                "max": 51,
+                "step": 1
+            }
+        ],
+        "-b:v",
+        "0",
+        "-profile:v",
+        "main",
+        "-pix_fmt",
+        "yuv420p",
+        "-vf",
+        "scale=out_color_matrix=bt709",
+        "-color_range",
+        "tv",
+        "-colorspace",
+        "bt709",
+        "-color_primaries",
+        "bt709",
+        "-color_trc",
+        "bt709"
+    ],
+    "fake_trc": "bt709",
+    "audio_pass": [
+        "-c:a",
+        "aac",
+        "-movflags",
+        "use_metadata_tags"
+    ],
+    "save_metadata": [
+        "save_metadata",
+        "BOOLEAN",
+        {
+            "default": true
+        }
+    ],
+    "extension": "mp4"
+}

@@ -1,0 +1,619 @@
+{
+  "id": "8f1c2b9e-4d7a-4f3e-9b6c-2a5e7d1f0c3b",
+  "revision": 0,
+  "last_node_id": 40,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 30,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        320,
+        380
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Load Video (or the frames from earlier in your workflow)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "example.mp4",
+        "image"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "GetVideoComponents",
+      "pos": [
+        0,
+        440
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "bit_depth",
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "localized_name": "color_space",
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.5.1",
+        "Node name for S&R": "GetVideoComponents"
+      }
+    },
+    {
+      "id": 4,
+      "type": "DLSS5Settings",
+      "pos": [
+        0,
+        610
+      ],
+      "size": [
+        315,
+        360
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "settings",
+          "type": "DLSS5_SETTINGS",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "DLSS5 settings (1x / DLAA with RelayVSR on)",
+      "properties": {
+        "ver": "9ca896aa6f85ecfedd0456da00ca165bd0c39cd0",
+        "Node name for S&R": "DLSS5Settings"
+      },
+      "widgets_values": [
+        "1x (DLAA / native)",
+        "Default",
+        "Natural",
+        1,
+        1,
+        1.5,
+        2,
+        true,
+        "M",
+        "optical_flow",
+        0.24,
+        0,
+        ""
+      ],
+      "color": "#d57bba",
+      "bgcolor": "#9f4485"
+    },
+    {
+      "id": 10,
+      "type": "CoachBateRelayVideoUpscale",
+      "pos": [
+        380,
+        0
+      ],
+      "size": [
+        420,
+        820
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 2
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": 3
+        },
+        {
+          "localized_name": "dlss_settings",
+          "name": "dlss_settings",
+          "type": "DLSS5_SETTINGS",
+          "shape": 7,
+          "link": 5
+        },
+        {
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 4
+        },
+        {
+          "localized_name": "chunk_frames",
+          "name": "chunk_frames",
+          "type": "COMBO",
+          "widget": {
+            "name": "chunk_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "frame_multiplier",
+          "name": "frame_multiplier",
+          "type": "INT",
+          "widget": {
+            "name": "frame_multiplier"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "dlss5",
+          "name": "dlss5",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "dlss5"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "hdr",
+          "name": "hdr",
+          "type": "COMBO",
+          "widget": {
+            "name": "hdr"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "relayvsr",
+          "name": "relayvsr",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "relayvsr"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "use_4x",
+          "name": "use_4x",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_4x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "context_frames",
+          "name": "context_frames",
+          "type": "INT",
+          "widget": {
+            "name": "context_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "video_path",
+          "name": "video_path",
+          "type": "STRING",
+          "widget": {
+            "name": "video_path"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_frames",
+          "name": "max_frames",
+          "type": "INT",
+          "widget": {
+            "name": "max_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "type": "COMBO",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "quality",
+          "name": "quality",
+          "type": "INT",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model_x2",
+          "name": "model_x2",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_x2"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vae_x2",
+          "name": "vae_x2",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_x2"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model_x4",
+          "name": "model_x4",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_x4"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "vae_x4",
+          "name": "vae_x4",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_x4"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "widget": {
+            "name": "attention"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "detail",
+          "name": "detail",
+          "type": "FLOAT",
+          "widget": {
+            "name": "detail"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "hdr_luminance",
+          "name": "hdr_luminance",
+          "type": "INT",
+          "widget": {
+            "name": "hdr_luminance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "keep_chunks",
+          "name": "keep_chunks",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "keep_chunks"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "video_path",
+          "name": "video_path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "localized_name": "summary",
+          "name": "summary",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CoachBateRelayVideoUpscale",
+        "aux_id": "CoachBate/ComfyUI-CoachBate",
+        "ver": "unknown"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        2,
+        false,
+        "off",
+        true,
+        false,
+        15,
+        "",
+        0,
+        "HEVC NVENC",
+        18,
+        "",
+        "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "relayvsr_flash_vae_x2_fp32.safetensors",
+        "relayvsr_x4_int8_convrot.safetensors",
+        "relayvsr_flash_vae_x4_fp32.safetensors",
+        "comfy kitchen attention",
+        0,
+        "fixed",
+        1,
+        650,
+        false,
+        "RTX",
+        "film_net_fp16.safetensors",
+        false
+      ]
+    },
+    {
+      "id": 40,
+      "type": "SaveVideo",
+      "pos": [
+        840,
+        0
+      ],
+      "size": [
+        440,
+        420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 6
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "title": "Save Video (auto / auto = stream copy, no re-encode)",
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "%date:yyMMdd%\\RelayVSR",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 20,
+      "type": "MarkdownNote",
+      "pos": [
+        840,
+        470
+      ],
+      "size": [
+        440,
+        560
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "title": "How to use",
+      "widgets_values": [
+        "## RelayVSR, DLSS5, HDR upscale in one node\nDrop it at the end of any video workflow: **images** + **audio** + **fps** in, **VIDEO** out to Save Video.\n\n- **4x instead of 2x** switches RelayVSR between the x2 and x4 model/VAE pair named at the bottom of the node (only that pair loads). Output = source x 2 or x 4, at most 4K (a bigger result downscales the source first, lanczos).\n- **RelayVSR** off = frame generation / DLSS5 / HDR only (DLSS5 may then upscale itself).\n- **framerate multiplier**: RTX frame generation, 1 = off; skipped above 30 FPS.\n- **DLSS5**: needs *DLSS5 settings* connected; keep 1x / DLAA while RelayVSR is on.\n- **HDR**: HLG or PQ 10-bit (HEVC or AV1).\n- **chunk_frames**: *auto* sizes chunks from the RAM free when the job starts (60%, at most 1200); *max* uses all free RAM but 4 GB, fastest; or a fixed size. System RAM is the limit, not VRAM; the RelayVSR decode streams to the encoder, so chunks only hold source-size frames. The summary shows what was chosen.\n- **max_frames** 60 for a quick test, 0 for everything.\n\nLong files: set **video_path** instead of connecting images; memory then stays flat however long the video is (images sit in RAM as float32 upstream).\n\nSave Video at *auto / auto* stream-copies the node's NVENC encode. Or set the node's own **filename_prefix** to save from the node and skip Save Video."
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      30,
+      0,
+      32,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      32,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      32,
+      1,
+      10,
+      1,
+      "AUDIO"
+    ],
+    [
+      4,
+      32,
+      2,
+      10,
+      3,
+      "FLOAT"
+    ],
+    [
+      5,
+      4,
+      0,
+      10,
+      2,
+      "DLSS5_SETTINGS"
+    ],
+    [
+      6,
+      10,
+      0,
+      40,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        60,
+        120
+      ]
+    }
+  },
+  "version": 0.4
+}

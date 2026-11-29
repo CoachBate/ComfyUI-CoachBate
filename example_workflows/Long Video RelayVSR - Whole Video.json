@@ -1,0 +1,1178 @@
+{
+  "id": "50d75429-9cc0-4060-8a3a-c90905b8d8b8",
+  "revision": 0,
+  "last_node_id": 114,
+  "last_link_id": 22,
+  "nodes": [
+    {
+      "id": 100,
+      "type": "CoachBateRelayVideoPlan",
+      "pos": [
+        30,
+        120
+      ],
+      "size": [
+        465,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "job",
+          "type": "RELAY_VIDEO_JOB",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "chunks",
+          "type": "INT",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "use_x4",
+          "type": "BOOLEAN",
+          "links": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "CoachBate/ComfyUI-CoachBate",
+        "ver": "unknown",
+        "Node name for S&R": "CoachBateRelayVideoPlan",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        "2x",
+        true,
+        true,
+        "off",
+        "auto",
+        15,
+        60,
+        "AV1 NVENC",
+        16,
+        "%date:yyMMdd%\\RelayVSR long"
+      ],
+      "widgets_values_named": {
+        "video_path": "",
+        "relay_scale": "2x",
+        "double_fps": true,
+        "enable_dlss": true,
+        "hdr": "off",
+        "chunk_frames": "auto",
+        "context_frames": 15,
+        "max_frames": 60,
+        "codec": "AV1 NVENC",
+        "quality": 16,
+        "filename_prefix": "%date:yyMMdd%\\RelayVSR long"
+      },
+      "color": "#f66744",
+      "bgcolor": "#442e29"
+    },
+    {
+      "id": 35,
+      "type": "UNETLoader",
+      "pos": [
+        555,
+        75
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "RelayVSR • native 2x",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        555,
+        225
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "RelayVSR • native 4x",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "relayvsr_x4_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "relayvsr_x4_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 33,
+      "type": "VAELoader",
+      "pos": [
+        555,
+        375
+      ],
+      "size": [
+        375,
+        75
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Flash decoder • 2x",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "relayvsr_flash_vae_x2_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "relayvsr_flash_vae_x2_fp32.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 12,
+      "type": "VAELoader",
+      "pos": [
+        555,
+        510
+      ],
+      "size": [
+        375,
+        75
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Flash decoder • 4x",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "relayvsr_flash_vae_x4_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "relayvsr_flash_vae_x4_fp32.safetensors"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 34,
+      "type": "ComfySwitchNode",
+      "pos": [
+        945,
+        135
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "MODEL",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Match model to selected scale",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "ComfySwitchNode",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 32,
+      "type": "ComfySwitchNode",
+      "pos": [
+        945,
+        420
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "VAE",
+          "link": 6
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "VAE",
+          "link": 7
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "VAE",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "Match decoder to selected scale",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "ComfySwitchNode",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 16,
+      "type": "ModelAttentionBackend",
+      "pos": [
+        1260,
+        135
+      ],
+      "size": [
+        285,
+        75
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.44.0",
+        "Node name for S&R": "ModelAttentionBackend",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "comfy kitchen attention"
+      ],
+      "widgets_values_named": {
+        "attention": "comfy kitchen attention"
+      },
+      "color": "#3f789e",
+      "bgcolor": "#3f789e"
+    },
+    {
+      "id": 25,
+      "type": "DLSS5Settings",
+      "pos": [
+        1260,
+        330
+      ],
+      "size": [
+        315,
+        360
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "settings",
+          "type": "DLSS5_SETTINGS",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Optional DLSS5 • keep 1x / DLAA",
+      "properties": {
+        "aux_id": "Blueforcer/ComfyUI-DLSS5-Enhancer",
+        "ver": "9ca896aa6f85ecfedd0456da00ca165bd0c39cd0",
+        "Node name for S&R": "DLSS5Settings",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "1x (DLAA / native)",
+        "Default",
+        "Natural",
+        1,
+        1,
+        1.5,
+        2,
+        true,
+        "M",
+        "optical_flow",
+        0.24,
+        0,
+        ""
+      ],
+      "widgets_values_named": {
+        "upscaling_mode": "1x (DLAA / native)",
+        "nr_preset": "Default",
+        "nr_style": "Natural",
+        "nr_intensity": 1,
+        "local_tone_strength": 1,
+        "local_structure_strength": 1.5,
+        "skin_structure_strength": 2,
+        "automatic_mask": true,
+        "dlss_model_preset": "M",
+        "motion": "optical_flow",
+        "scene_change_threshold": 0.24,
+        "warmup_frames": 0,
+        "runtime_dir": ""
+      },
+      "color": "#d57bba",
+      "bgcolor": "#9f4485"
+    },
+    {
+      "id": 101,
+      "type": "PixaromaLoopStart",
+      "pos": [
+        15,
+        825
+      ],
+      "size": [
+        300,
+        240
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value1",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value3",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value4",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value5",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "total",
+          "type": "INT",
+          "widget": {
+            "name": "total"
+          },
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value1",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value2",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value3",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value4",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value5",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "loop",
+          "type": "FLOW_CONTROL",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "9240d24b60ab234b355cedea11045965b6683843",
+        "Node name for S&R": "PixaromaLoopStart",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "total": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "total": 2
+      },
+      "color": "#2f9e3f",
+      "bgcolor": "#263628"
+    },
+    {
+      "id": 103,
+      "type": "PixaromaLoopEnd",
+      "pos": [
+        1065,
+        825
+      ],
+      "size": [
+        300,
+        225
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value1",
+          "shape": 7,
+          "type": "*",
+          "link": 22
+        },
+        {
+          "name": "value2",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value3",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value4",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "value5",
+          "shape": 7,
+          "type": "*",
+          "link": null
+        },
+        {
+          "name": "loop",
+          "shape": 7,
+          "type": "FLOW_CONTROL",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "value1",
+          "type": "*",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "value2",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value3",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value4",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "value5",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Pixaroma",
+        "ver": "9240d24b60ab234b355cedea11045965b6683843",
+        "Node name for S&R": "PixaromaLoopEnd",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "color": "#2f9e3f",
+      "bgcolor": "#263628"
+    },
+    {
+      "id": 104,
+      "type": "CoachBateRelayVideoAssemble",
+      "pos": [
+        1455,
+        825
+      ],
+      "size": [
+        450,
+        315
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "completed_job",
+          "type": "STRING",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "CoachBate/ComfyUI-CoachBate",
+        "ver": "unknown",
+        "Node name for S&R": "CoachBateRelayVideoAssemble",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "keep_chunks": false
+      },
+      "color": "#2f9e3f",
+      "bgcolor": "#263628"
+    },
+    {
+      "id": 110,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        1650
+      ],
+      "size": [
+        570,
+        330
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "## Long-video workflow (three-node version)\n1. Paste the video's full path into **video_path** in *Input and Options*, and pick **relay_scale** 2x or 4x. Output = source size x 2 or x 4; *use_x4* switches the RelayVSR model and Flash VAE to match.\n2. Toggle FPS doubling, DLSS5 and HDR there too.\n3. Start with **max_frames = 60** for a short preview; use **0** for the whole video.\n4. Run once. Pixaroma loops through the chunks automatically; the last node shows the saved video.\n\nSimpler: **Long Video RelayVSR - All in One** does the same in one node, with no loop to wire.\n\nOutput: ComfyUI output folder / `filename_prefix` (`%date:yyMMdd%` and `%Node.widget%` are expanded). HEVC NVENC is the default; AV1 NVENC is also available."
+      ],
+      "widgets_values_named": {
+        "text": "## Long-video workflow (three-node version)\n1. Paste the video's full path into **video_path** in *Input and Options*, and pick **relay_scale** 2x or 4x. Output = source size x 2 or x 4; *use_x4* switches the RelayVSR model and Flash VAE to match.\n2. Toggle FPS doubling, DLSS5 and HDR there too.\n3. Start with **max_frames = 60** for a short preview; use **0** for the whole video.\n4. Run once. Pixaroma loops through the chunks automatically; the last node shows the saved video.\n\nSimpler: **Long Video RelayVSR - All in One** does the same in one node, with no loop to wire.\n\nOutput: ComfyUI output folder / `filename_prefix` (`%date:yyMMdd%` and `%Node.widget%` are expanded). HEVC NVENC is the default; AV1 NVENC is also available."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 111,
+      "type": "MarkdownNote",
+      "pos": [
+        630,
+        1650
+      ],
+      "size": [
+        645,
+        420
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Size, timing and memory",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "## Automatic rules\n- RelayVSR runs at the source size (rounded down to even); the model decides the upscale, 2x or 4x. **1 step / CFG 1 / Euler / simple**.\n- FPS doubling runs only at **source FPS <= 30**. Fractional FPS is kept as a rational number.\n- Each chunk includes prior context and a next-frame endpoint. Only its own frames are saved. The final doubled endpoint is held for one tick to preserve duration.\n- Only a file path passes through Loop End; image/latent batches stay local to one chunk, so memory stays flat however long the video is.\n- Reduce chunk/context frames if RAM is tight. More context costs memory/time and may reduce seams. Chunking is not identical to one uninterrupted temporal pass."
+      ],
+      "widgets_values_named": {
+        "text": "## Automatic rules\n- RelayVSR runs at the source size (rounded down to even); the model decides the upscale, 2x or 4x. **1 step / CFG 1 / Euler / simple**.\n- FPS doubling runs only at **source FPS <= 30**. Fractional FPS is kept as a rational number.\n- Each chunk includes prior context and a next-frame endpoint. Only its own frames are saved. The final doubled endpoint is held for one tick to preserve duration.\n- Only a file path passes through Loop End; image/latent batches stay local to one chunk, so memory stays flat however long the video is.\n- Reduce chunk/context frames if RAM is tight. More context costs memory/time and may reduce seams. Chunking is not identical to one uninterrupted temporal pass."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 112,
+      "type": "MarkdownNote",
+      "pos": [
+        1335,
+        1650
+      ],
+      "size": [
+        615,
+        435
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Documentation and encoding",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "## Documentation checked\n[ComfyUI RelayVSR integration](https://github.com/Comfy-Org/ComfyUI/pull/17511) · [RelayVSR](https://github.com/kopperx/RelayVSR) · [LightX2V 2x](https://github.com/ModelTC/LightX2V/blob/main/scripts/relayvsr/README.md)\n\nThese docs do **not publish a hard maximum width/height** for RelayVSR. DLSS5 publishes an 8K output limit; keep its settings at 1x (DLAA / native).\n\nNVENC handles video compression. Decode, resizing, RGB/YUV conversion, piping and audio muxing still use CPU. Final joining **stream-copies video**, with no second video encode. HDR uses 10-bit HEVC/AV1 and BT.2020 HLG/PQ tags. Input must be SDR.\n\nRequires ComfyUI-CoachBate plus Pixaroma (loop nodes), ComfyUI_Nvidia_VFX_Nodes, ComfyUI-DLSS5-Enhancer, native RelayVSR (current ComfyUI) and ffmpeg with NVENC on PATH."
+      ],
+      "widgets_values_named": {
+        "text": "## Documentation checked\n[ComfyUI RelayVSR integration](https://github.com/Comfy-Org/ComfyUI/pull/17511) · [RelayVSR](https://github.com/kopperx/RelayVSR) · [LightX2V 2x](https://github.com/ModelTC/LightX2V/blob/main/scripts/relayvsr/README.md)\n\nThese docs do **not publish a hard maximum width/height** for RelayVSR. DLSS5 publishes an 8K output limit; keep its settings at 1x (DLAA / native).\n\nNVENC handles video compression. Decode, resizing, RGB/YUV conversion, piping and audio muxing still use CPU. Final joining **stream-copies video**, with no second video encode. HDR uses 10-bit HEVC/AV1 and BT.2020 HLG/PQ tags. Input must be SDR.\n\nRequires ComfyUI-CoachBate plus Pixaroma (loop nodes), ComfyUI_Nvidia_VFX_Nodes, ComfyUI-DLSS5-Enhancer, native RelayVSR (current ComfyUI) and ffmpeg with NVENC on PATH."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 114,
+      "type": "CoachBateRelayVideoChunk",
+      "pos": [
+        450,
+        825
+      ],
+      "size": [
+        510,
+        435
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "job",
+          "type": "RELAY_VIDEO_JOB",
+          "link": 17
+        },
+        {
+          "name": "model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 19
+        },
+        {
+          "name": "dlss_settings",
+          "shape": 7,
+          "type": "DLSS5_SETTINGS",
+          "link": 20
+        },
+        {
+          "name": "index",
+          "type": "INT",
+          "widget": {
+            "name": "index"
+          },
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "completed_job",
+          "type": "STRING",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "CoachBate/ComfyUI-CoachBate",
+        "ver": "unknown",
+        "Node name for S&R": "CoachBateRelayVideoChunk",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "index": true
+          },
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0,
+        703378843950843,
+        "randomize",
+        1,
+        650
+      ],
+      "widgets_values_named": {
+        "index": 0,
+        "seed": 703378843950843,
+        "control_after_generate": "randomize",
+        "detail": 1,
+        "hdr_luminance": 650
+      },
+      "color": "#2f9e3f",
+      "bgcolor": "#263628"
+    }
+  ],
+  "links": [
+    [
+      2,
+      100,
+      2,
+      34,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      3,
+      100,
+      2,
+      32,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      4,
+      35,
+      0,
+      34,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      2,
+      0,
+      34,
+      1,
+      "MODEL"
+    ],
+    [
+      6,
+      33,
+      0,
+      32,
+      0,
+      "VAE"
+    ],
+    [
+      7,
+      12,
+      0,
+      32,
+      1,
+      "VAE"
+    ],
+    [
+      8,
+      34,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      101,
+      5,
+      103,
+      5,
+      "FLOW_CONTROL"
+    ],
+    [
+      16,
+      103,
+      0,
+      104,
+      0,
+      "*"
+    ],
+    [
+      1,
+      100,
+      1,
+      101,
+      5,
+      "INT"
+    ],
+    [
+      17,
+      100,
+      0,
+      114,
+      0,
+      "RELAY_VIDEO_JOB"
+    ],
+    [
+      18,
+      16,
+      0,
+      114,
+      1,
+      "MODEL"
+    ],
+    [
+      19,
+      32,
+      0,
+      114,
+      2,
+      "VAE"
+    ],
+    [
+      20,
+      25,
+      0,
+      114,
+      3,
+      "DLSS5_SETTINGS"
+    ],
+    [
+      21,
+      101,
+      6,
+      114,
+      4,
+      "INT"
+    ],
+    [
+      22,
+      114,
+      0,
+      103,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7700000000000001,
+      "offset": [
+        851.7635595115124,
+        176.50092567287157
+      ]
+    },
+    "frontendVersion": "1.59.1",
+    "pixaromaGroups": [
+      {
+        "id": "pg_mw876069_5_d7ht",
+        "title": "3 • Pixaroma loop — one disk-backed chunk per iteration",
+        "x": 0,
+        "y": 750,
+        "w": 1980,
+        "h": 840,
+        "titleColor": "#467c39",
+        "bodyColor": "#467c39",
+        "titleAlpha": 0.92,
+        "bodyAlpha": 0.5,
+        "fontSize": 18
+      },
+      {
+        "id": "pg_mw87654g_6_oo9l",
+        "title": "2 • Existing RelayVSR models and DLSS settings",
+        "x": 540,
+        "y": 15,
+        "w": 1040,
+        "h": 720,
+        "titleColor": "#386980",
+        "bodyColor": "#386980",
+        "titleAlpha": 0.92,
+        "bodyAlpha": 0.5,
+        "fontSize": 18
+      },
+      {
+        "id": "pg_mw8767sm_7_pyg8",
+        "title": "1 • Source, limits and options",
+        "x": 0,
+        "y": 15,
+        "w": 510,
+        "h": 560,
+        "titleColor": "#aa5533",
+        "bodyColor": "#aa5533",
+        "titleAlpha": 0.92,
+        "bodyAlpha": 0.5,
+        "fontSize": 18
+      }
+    ],
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "MXD_latentpreview": false,
+    "MXD_latentpreviewrate": 0,
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": false,
+    "VHS_KeepIntermediate": false
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "114": 1
+  }
+}
